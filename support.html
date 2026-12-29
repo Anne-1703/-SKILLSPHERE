@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help &amp; Support — SKILLSPHERE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/responsive.css" rel="stylesheet">
+</head>
+<body>
+  <div id="ss-navbar-mount"></div>
+
+  <section class="ss-page-header text-center">
+    <div class="container">
+      <div class="ss-breadcrumb justify-content-center"><a href="index.html">Home</a> <i class="fa-solid fa-chevron-right fa-2xs"></i> <span class="fw-semibold">Help &amp; Support</span></div>
+      <h1 class="ss-section-title mb-2">How Can We Help You?</h1>
+      <p class="ss-section-subtitle mx-auto mb-4">Search frequently asked questions about courses, demo accounts, progress tracking, and certificates.</p>
+      <div class="mx-auto" style="max-width:520px;">
+        <input type="text" id="faqSearch" class="form-control form-control-lg" placeholder="Search FAQs (e.g., certificate, theme, payment)...">
+      </div>
+    </div>
+  </section>
+
+  <section class="ss-section-sm">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+        <button type="button" class="btn btn-ss-primary btn-sm" data-faq-cat="All">All Topics</button>
+        <button type="button" class="btn btn-ss-outline btn-sm" data-faq-cat="Courses">Courses</button>
+        <button type="button" class="btn btn-ss-outline btn-sm" data-faq-cat="Account">Account</button>
+        <button type="button" class="btn btn-ss-outline btn-sm" data-faq-cat="Technical">Technical</button>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="accordion ss-accordion" id="supportFaqList"></div>
+        </div>
+      </div>
+
+      <div class="row g-4 mt-5" id="privacy">
+        <div class="col-md-6">
+          <div class="ss-panel h-auto">
+            <h5 class="fw-bold mb-2">Privacy Policy (Demo Notice)</h5>
+            <p class="small mb-0">SKILLSPHERE is a client-side educational prototype. All profile details, enrollments, wishlist entries, quiz attempts, and newsletter emails are stored solely in your own browser’s <code>localStorage</code> and never leave your device.</p>
+          </div>
+        </div>
+        <div class="col-md-6" id="terms">
+          <div class="ss-panel h-auto">
+            <h5 class="fw-bold mb-2">Terms of Use (Demo Notice)</h5>
+            <p class="small mb-0">Courses, pricing, certificates, testimonials, and partner names displayed in SKILLSPHERE are illustrative sample content created for demonstration purposes. No real payment or accreditation is provided.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="ss-footer-mount"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let activeCat = 'All';
+      const searchEl = document.getElementById('faqSearch');
+      const listEl = document.getElementById('supportFaqList');
+
+      function render() {
+        const q = searchEl.value.trim().toLowerCase();
+        const items = SS_DATA.faqs.filter(f => (activeCat === 'All' || f.cat === activeCat) && (!q || f.q.toLowerCase().includes(q) || f.a.toLowerCase().includes(q)));
+        if (!items.length) {
+          listEl.innerHTML = `<div class="ss-empty-state"><p class="mb-0">No matching FAQs found. <a href="contact.html">Contact support directly</a>.</p></div>`;
+          return;
+        }
+        listEl.innerHTML = items.map((f, i) => `
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sfaq-${i}">
+                <span class="badge bg-primary-subtle text-primary me-2">${f.cat}</span> ${f.q}
+              </button>
+            </h2>
+            <div id="sfaq-${i}" class="accordion-collapse collapse" data-bs-parent="#supportFaqList">
+              <div class="accordion-body">${f.a}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.querySelectorAll('[data-faq-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.faqCat;
+          document.querySelectorAll('[data-faq-cat]').forEach(b => b.className = b === btn ? 'btn btn-ss-primary btn-sm' : 'btn btn-ss-outline btn-sm');
+          render();
+        });
+      });
+
+      searchEl.addEventListener('input', render);
+      render();
+    });
+  </script>
+</body>
+</html>

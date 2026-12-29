@@ -1,0 +1,128 @@
+/* ==========================================================================
+   SKILLSPHERE — Authentication Pages Styles (Login & Registration)
+   ========================================================================== */
+
+.ss-auth-wrapper {
+  min-height: calc(100vh - var(--ss-nav-height));
+  display: flex;
+  align-items: center;
+  padding: 48px 0;
+  background: var(--ss-gradient-hero);
+}
+
+.ss-auth-card {
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-border);
+  border-radius: var(--ss-radius-xl);
+  overflow: hidden;
+  box-shadow: var(--ss-shadow-lg);
+}
+
+.ss-auth-visual {
+  position: relative;
+  background: #0F172A;
+  color: #FFFFFF;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 36px;
+  overflow: hidden;
+}
+
+.ss-auth-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.78;
+}
+
+.ss-auth-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.18) 0%, rgba(15, 23, 42, 0.88) 78%, rgba(15, 23, 42, 0.96) 100%);
+}
+
+.ss-auth-visual-content {
+  position: relative;
+  z-index: 2;
+}
+
+.ss-auth-visual-content h3,
+.ss-auth-visual-content p {
+  color: #FFFFFF;
+}
+
+.ss-auth-form-pane {
+  padding: 40px 42px;
+}
+
+.ss-pw-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--ss-text-muted);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.ss-pw-toggle:hover {
+  color: var(--ss-primary);
+}
+
+.ss-pw-strength-bar {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--ss-bg-muted);
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.ss-pw-strength-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.ss-interest-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: var(--ss-radius-pill);
+  border: 1.5px solid var(--ss-border);
+  background: var(--ss-surface);
+  color: var(--ss-text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--ss-transition);
+  user-select: none;
+}
+
+.ss-interest-chip input {
+  display: none;
+}
+
+.ss-interest-chip.selected {
+  border-color: var(--ss-primary);
+  background: var(--ss-primary-soft);
+  color: var(--ss-primary);
+}
+
+[data-theme="dark"] .ss-interest-chip.selected {
+  color: #A5B4FC;
+}
+
+@media (max-width: 767.98px) {
+  .ss-auth-form-pane {
+    padding: 28px 22px;
+  }
+}

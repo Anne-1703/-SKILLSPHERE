@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instructor Profile — SKILLSPHERE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/responsive.css" rel="stylesheet">
+</head>
+<body>
+  <div id="ss-navbar-mount"></div>
+  <main id="instructorProfileRoot"></main>
+  <div id="ss-footer-mount"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const root = document.getElementById('instructorProfileRoot');
+      const params = new URLSearchParams(window.location.search);
+      const inst = SS_DATA.getInstructor(params.get('id'));
+      const taught = SS_DATA.courses.filter(c => c.instructorId === inst.id);
+      document.title = `${inst.name} — SKILLSPHERE Instructor`;
+
+      root.innerHTML = `
+        <section class="ss-page-header">
+          <div class="container">
+            <div class="ss-breadcrumb"><a href="index.html">Home</a> <i class="fa-solid fa-chevron-right fa-2xs"></i> <a href="instructors.html">Instructors</a> <i class="fa-solid fa-chevron-right fa-2xs"></i> <span class="fw-semibold">${inst.name}</span></div>
+            <div class="row g-4 align-items-center mt-1">
+              <div class="col-md-auto text-center">
+                <img src="${inst.photo}" alt="${inst.name}" class="rounded-circle object-fit-cover shadow-lg border border-4 border-white" style="width:148px;height:148px;object-position:top;">
+              </div>
+              <div class="col-md">
+                <span class="ss-chip mb-2">${inst.specialty} · ${inst.experience}</span>
+                <h1 class="fw-extrabold mb-1">${inst.name}</h1>
+                <div class="fs-6 text-primary fw-semibold mb-3">${inst.role}</div>
+                <div class="d-flex flex-wrap gap-4 small mb-3">
+                  <span><i class="fa-solid fa-star text-warning me-1"></i><strong>${inst.rating}</strong> (${inst.reviews.toLocaleString()} reviews)</span>
+                  <span><i class="fa-solid fa-users text-primary me-1"></i><strong>${inst.students.toLocaleString()}</strong> students</span>
+                  <span><i class="fa-solid fa-book-open text-primary me-1"></i><strong>${taught.length}</strong> featured courses</span>
+                </div>
+                <div class="d-flex gap-2">
+                  <a href="instructors.html" class="ss-social-btn" style="background:var(--ss-primary-soft);color:var(--ss-primary);" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                  <a href="instructors.html" class="ss-social-btn" style="background:var(--ss-primary-soft);color:var(--ss-primary);" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                  <a href="instructors.html" class="ss-social-btn" style="background:var(--ss-primary-soft);color:var(--ss-primary);" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ss-section-sm">
+          <div class="container">
+            <div class="row g-4">
+              <div class="col-lg-4">
+                <div class="ss-panel h-auto mb-4">
+                  <h5 class="fw-bold mb-3">Biography</h5>
+                  <p class="small mb-3">${inst.bio}</p>
+                  <h6 class="fw-bold mb-2">Qualifications & Highlights</h6>
+                  <ul class="small ss-text-secondary d-grid gap-2 ps-3 mb-3">
+                    ${inst.qualifications.map(q => `<li>${q}</li>`).join('')}
+                  </ul>
+                  <h6 class="fw-bold mb-2">Core Skills</h6>
+                  <div class="d-flex flex-wrap gap-2">${inst.skills.map(s => `<span class="ss-chip">${s}</span>`).join('')}</div>
+                </div>
+                <div class="ss-panel h-auto">
+                  <h5 class="fw-bold mb-3">Student Feedback</h5>
+                  ${SS_DATA.testimonials.slice(0, 2).map(t => `
+                    <div class="mb-3 pb-3 border-bottom" style="border-color:var(--ss-border-light)!important;">
+                      <div class="ss-stars small mb-1">${'<i class="fa-solid fa-star"></i>'.repeat(t.rating)}</div>
+                      <p class="small mb-1">“${t.quote}”</p>
+                      <div class="small fw-bold">${t.name}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="col-lg-8">
+                <h4 class="fw-bold mb-3">Courses Taught by ${inst.name}</h4>
+                <div class="row g-4">
+                  ${taught.map(c => `<div class="col-md-6">${SS_UI.courseCardHtml(c)}</div>`).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    });
+  </script>
+</body>
+</html>

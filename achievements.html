@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Achievements — SKILLSPHERE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/dashboard.css" rel="stylesheet">
+  <link href="css/responsive.css" rel="stylesheet">
+</head>
+<body>
+  <div id="ss-navbar-mount"></div>
+
+  <div class="ss-dash-layout">
+    <div id="ss-dash-sidebar-mount"></div>
+    <main class="ss-dash-main">
+      <div class="d-flex align-items-center gap-2 mb-4">
+        <button type="button" class="btn-ss-outline btn-sm ss-sidebar-toggle-btn" data-toggle-sidebar><i class="fa-solid fa-bars"></i></button>
+        <div>
+          <h2 class="fw-extrabold mb-0">My Achievements</h2>
+          <p class="small ss-text-secondary mb-0">Track your earned badges, learning streak, and next XP milestones.</p>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-4"><div class="ss-kpi-card"><div class="small ss-text-secondary">Total Learning Points</div><div class="fs-2 fw-extrabold text-primary" id="achPoints">0</div></div></div>
+        <div class="col-md-4"><div class="ss-kpi-card"><div class="small ss-text-secondary">Badges Unlocked</div><div class="fs-2 fw-extrabold text-success" id="achUnlocked">0 / 6</div></div></div>
+        <div class="col-md-4"><div class="ss-kpi-card"><div class="small ss-text-secondary">Current Streak</div><div class="fs-2 fw-extrabold text-warning" id="achStreak">7 Days</div></div></div>
+      </div>
+
+      <div class="ss-panel h-auto mb-4">
+        <div class="d-flex justify-content-between small fw-bold mb-2">
+          <span>Next Milestone: Master Builder (2,000 pts)</span>
+          <span class="text-primary" id="achProgressLabel">0%</span>
+        </div>
+        <div class="ss-progress" style="height:12px;"><div class="ss-progress-bar cyan" id="achProgressBar" style="width:0%"></div></div>
+      </div>
+
+      <div class="row g-4" id="achievementsGrid"></div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      SS_UI.renderDashSidebar('achievements');
+      const stats = SS_Store.computeStats();
+      document.getElementById('achPoints').textContent = stats.points.toLocaleString() + ' pts';
+      document.getElementById('achUnlocked').textContent = `${stats.unlockedBadges.length} / ${SS_DATA.badges.length}`;
+      document.getElementById('achStreak').textContent = `${stats.streakDays} Days 🔥`;
+      const pct = Math.min(100, Math.round((stats.points / 2000) * 100));
+      document.getElementById('achProgressLabel').textContent = pct + '%';
+      document.getElementById('achProgressBar').style.width = pct + '%';
+
+      document.getElementById('achievementsGrid').innerHTML = SS_DATA.badges.map(b => {
+        const unlocked = stats.unlockedBadges.includes(b.id);
+        return `
+          <div class="col-md-6 col-xl-4">
+            <div class="ss-badge-card ${unlocked ? '' : 'locked'}">
+              <div class="ss-badge-medal" style="background:${unlocked ? b.color : '#64748B'};"><i class="${b.icon}"></i></div>
+              <span class="badge ${unlocked ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary'} mb-2">${unlocked ? 'Unlocked' : 'Locked'}</span>
+              <h5 class="fw-bold mb-1">${b.title}</h5>
+              <p class="small mb-3">${b.desc}</p>
+              <div class="small fw-semibold ss-text-secondary border-top pt-2" style="border-color:var(--ss-border-light)!important;">
+                Target: ${b.target} · <span class="text-primary">+${b.points} pts</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    });
+  </script>
+</body>
+</html>

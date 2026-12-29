@@ -1,0 +1,317 @@
+/* ==========================================================================
+   SKILLSPHERE — Dashboard & Learning Player Styles
+   ========================================================================== */
+
+.ss-dash-layout {
+  display: flex;
+  min-height: calc(100vh - var(--ss-nav-height));
+  background: var(--ss-bg-alt);
+}
+
+.ss-dash-sidebar {
+  width: 268px;
+  flex-shrink: 0;
+  background: var(--ss-surface);
+  border-right: 1px solid var(--ss-border);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: var(--ss-nav-height);
+  height: calc(100vh - var(--ss-nav-height));
+  overflow-y: auto;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1020;
+}
+
+.ss-sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 17, 32, 0.55);
+  z-index: 1015;
+}
+
+.ss-sidebar-backdrop.show {
+  display: block;
+}
+
+.ss-dash-user {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px;
+  border-radius: var(--ss-radius-sm);
+  background: var(--ss-bg-alt);
+  border: 1px solid var(--ss-border-light);
+  margin-bottom: 18px;
+}
+
+.ss-dash-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ss-dash-nav a,
+.ss-dash-nav button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: 11px;
+  border: none;
+  background: transparent;
+  color: var(--ss-text-secondary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+  transition: var(--ss-transition);
+}
+
+.ss-dash-nav a i,
+.ss-dash-nav button i {
+  width: 20px;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.ss-dash-nav a:hover,
+.ss-dash-nav button:hover {
+  background: var(--ss-bg-alt);
+  color: var(--ss-text);
+}
+
+.ss-dash-nav a.active,
+.ss-dash-nav button.active {
+  background: var(--ss-gradient-primary);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(67, 56, 202, 0.22);
+}
+
+.ss-dash-main {
+  flex: 1;
+  min-width: 0;
+  padding: 28px;
+}
+
+.ss-dash-welcome {
+  background: var(--ss-gradient-primary);
+  color: #FFFFFF;
+  border-radius: var(--ss-radius-lg);
+  padding: 28px 30px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ss-dash-welcome::after {
+  content: '';
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.35), transparent 70%);
+  pointer-events: none;
+}
+
+.ss-dash-welcome h2,
+.ss-dash-welcome p {
+  color: #FFFFFF;
+}
+
+.ss-kpi-card {
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-border);
+  border-radius: var(--ss-radius-md);
+  padding: 20px;
+  height: 100%;
+  transition: var(--ss-transition);
+}
+
+.ss-kpi-card:hover {
+  box-shadow: var(--ss-shadow-sm);
+  border-color: rgba(67, 56, 202, 0.3);
+}
+
+.ss-kpi-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.ss-panel {
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-border);
+  border-radius: var(--ss-radius-md);
+  padding: 22px;
+  height: 100%;
+}
+
+.ss-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+/* Badges & Achievements */
+.ss-badge-card {
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-border);
+  border-radius: var(--ss-radius-md);
+  padding: 22px;
+  text-align: center;
+  height: 100%;
+  transition: var(--ss-transition);
+}
+
+.ss-badge-card.locked {
+  opacity: 0.62;
+  filter: grayscale(0.4);
+}
+
+.ss-badge-medal {
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  color: #FFFFFF;
+  box-shadow: var(--ss-shadow-md);
+}
+
+/* Learning Player Layout */
+.ss-player-grid {
+  display: grid;
+  grid-template-columns: 1fr 370px;
+  gap: 24px;
+  align-items: start;
+}
+
+.ss-video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--ss-radius-lg);
+  overflow: hidden;
+  background: #0B1120;
+  box-shadow: var(--ss-shadow-lg);
+}
+
+.ss-video-frame video,
+.ss-video-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.ss-curriculum-sidebar {
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-border);
+  border-radius: var(--ss-radius-lg);
+  overflow: hidden;
+  position: sticky;
+  top: calc(var(--ss-nav-height) + 16px);
+  max-height: calc(100vh - var(--ss-nav-height) - 32px);
+  display: flex;
+  flex-direction: column;
+}
+
+.ss-curriculum-scroll {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.ss-lesson-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--ss-border-light);
+  color: var(--ss-text);
+  cursor: pointer;
+  transition: var(--ss-transition);
+  background: transparent;
+  border-left: 3px solid transparent;
+  width: 100%;
+  text-align: left;
+  border-right: none;
+  border-top: none;
+}
+
+.ss-lesson-item:hover {
+  background: var(--ss-bg-alt);
+}
+
+.ss-lesson-item.active {
+  background: var(--ss-primary-soft);
+  border-left-color: var(--ss-primary);
+}
+
+.ss-lesson-status {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+  border: 1.5px solid var(--ss-border);
+  color: var(--ss-text-muted);
+}
+
+.ss-lesson-item.completed .ss-lesson-status {
+  background: var(--ss-success);
+  border-color: var(--ss-success);
+  color: #FFFFFF;
+}
+
+.ss-lesson-item.active .ss-lesson-status {
+  border-color: var(--ss-primary);
+  color: var(--ss-primary);
+}
+
+.ss-notification-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--ss-border-light);
+  background: var(--ss-bg-alt);
+  margin-bottom: 10px;
+}
+
+.ss-notification-item.unread {
+  background: var(--ss-primary-soft);
+  border-color: rgba(67, 56, 202, 0.25);
+}
+
+.ss-chart-box {
+  position: relative;
+  height: 270px;
+  width: 100%;
+}
+
+.ss-sidebar-toggle-btn {
+  display: none;
+}

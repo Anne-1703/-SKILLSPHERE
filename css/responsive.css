@@ -1,0 +1,169 @@
+/* ==========================================================================
+   SKILLSPHERE — Responsive Adjustments (Mobile-First Polish)
+   ========================================================================== */
+
+@media (max-width: 1199.98px) {
+  .ss-navbar .nav-link {
+    padding: 7px 9px !important;
+    font-size: 0.86rem;
+  }
+  .ss-float-card-1 {
+    left: 10px;
+  }
+  .ss-float-card-2 {
+    right: 10px;
+  }
+  .ss-player-grid {
+    grid-template-columns: 1fr 320px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .ss-navbar {
+    height: auto;
+    min-height: 68px;
+    padding: 10px 0;
+  }
+
+  .ss-navbar .navbar-collapse {
+    background: var(--ss-surface);
+    border: 1px solid var(--ss-border);
+    border-radius: var(--ss-radius-md);
+    padding: 16px;
+    margin-top: 12px;
+    box-shadow: var(--ss-shadow-lg);
+  }
+
+  .ss-navbar .nav-actions {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ss-border-light);
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .ss-hero {
+    padding: 44px 0 64px;
+  }
+
+  .ss-hero-img-frame img {
+    height: 320px;
+  }
+
+  .ss-stats-strip {
+    margin-top: -24px;
+    padding: 22px 16px;
+  }
+
+  .ss-section {
+    padding: 60px 0;
+  }
+
+  .ss-filter-card {
+    position: static;
+    margin-bottom: 22px;
+  }
+
+  /* Dashboard Mobile Sidebar Drawer */
+  .ss-dash-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    transform: translateX(-100%);
+    z-index: 1055;
+    box-shadow: var(--ss-shadow-lg);
+  }
+
+  .ss-dash-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .ss-sidebar-toggle-btn {
+    display: inline-flex;
+  }
+
+  .ss-dash-main {
+    padding: 20px 16px;
+  }
+
+  .ss-player-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ss-curriculum-sidebar {
+    position: static;
+    max-height: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ss-hero-title {
+    font-size: 2.05rem;
+  }
+
+  .ss-hero-desc {
+    font-size: 0.98rem;
+  }
+
+  .ss-hero-search {
+    flex-wrap: wrap;
+    padding: 10px;
+    border-radius: 14px;
+  }
+
+  .ss-hero-search .btn-ss-primary {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .ss-hero-img-frame img {
+    height: 250px;
+  }
+
+  .ss-float-card {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .ss-float-card-1 {
+    top: 12px;
+    left: 10px;
+  }
+
+  .ss-float-card-2 {
+    bottom: 12px;
+    right: 10px;
+  }
+
+  .ss-cta-banner {
+    padding: 36px 22px;
+  }
+
+  .ss-newsletter-box {
+    padding: 28px 20px;
+  }
+
+  .ss-course-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .ss-certificate-frame {
+    padding: 26px 18px;
+    border-width: 6px;
+  }
+
+  .ss-toast-container {
+    right: 12px;
+    left: 12px;
+    bottom: 14px;
+    max-width: none;
+  }
+
+  .ss-scroll-top {
+    left: 14px;
+    bottom: 14px;
+    width: 40px;
+    height: 40px;
+  }
+}
